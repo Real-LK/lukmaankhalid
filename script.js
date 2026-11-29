@@ -48,8 +48,6 @@ function showPage(name, opts) {
     history.replaceState(null, '', '#' + name);
   }
 
-  if (name === 'home') animateStats();
-
   if (!opts || !opts.noScroll) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -136,36 +134,6 @@ if (typedEl && !reducedMotion) {
   typeLoop();
 } else if (typedEl) {
   typedEl.textContent = phrases[0];
-}
-
-/* ============================================================
-   STAT COUNTERS
-   ============================================================ */
-const statNumbers = document.querySelectorAll('.stat-number');
-
-function animateStats() {
-  if (reducedMotion) {
-    statNumbers.forEach((el) => {
-      el.textContent = Number(el.dataset.target || 0) + (el.dataset.suffix || '');
-    });
-    return;
-  }
-
-  statNumbers.forEach((el) => {
-    const target = Number(el.dataset.target || 0);
-    const suffix = el.dataset.suffix || '';
-    const duration = 1400;
-    const start = performance.now();
-
-    function tick(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(2, -10 * progress); // easeOutExpo
-      const value = progress === 1 ? target : Math.round(target * eased);
-      el.textContent = value + suffix;
-      if (progress < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  });
 }
 
 /* ============================================================
