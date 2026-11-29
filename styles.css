@@ -10,11 +10,11 @@
   --panel-2: #16110e;
   --line: #2a1e17;
   --line-soft: #1b1411;
-  --orange: #ff5c00;        /* deep McLaren papaya */
-  --orange-bright: #ff7a18;
-  --orange-hot: #ff9b4a;
-  --orange-soft: #ffb07a;
-  --orange-deep: #b83b00;
+  --orange: #ff6a00;        /* deep McLaren papaya, pushed to full chroma */
+  --orange-bright: #ff8f1f;
+  --orange-hot: #ffab52;
+  --orange-soft: #ffb377;
+  --orange-deep: #ff3a00;   /* vivid red-orange so gradients stay hot, not muddy */
   --text: #f5efea;
   --text-dim: #9a8b81;
   --text-mute: #6d6059;
@@ -44,8 +44,8 @@ body {
   flex-direction: column;
   /* faint papaya glow bleeding from the top */
   background-image:
-    radial-gradient(120% 60% at 50% -20%, rgba(255, 92, 0, 0.16), transparent 60%),
-    radial-gradient(90% 50% at 100% 0%, rgba(184, 59, 0, 0.12), transparent 65%);
+    radial-gradient(120% 60% at 50% -20%, rgba(255, 106, 0, 0.26), transparent 62%),
+    radial-gradient(90% 50% at 100% 0%, rgba(255, 58, 0, 0.2), transparent 65%);
   background-repeat: no-repeat;
 }
 
@@ -73,7 +73,7 @@ button, input, textarea, select, optgroup { font-family: var(--font-body); }
 
 .navbar.scrolled {
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
-  border-bottom-color: #3b2719;
+  border-bottom-color: #55300f;
 }
 
 .nav-logo {
@@ -250,7 +250,7 @@ main {
   pointer-events: none;
   background-image: repeating-linear-gradient(
     115deg,
-    rgba(255, 92, 0, 0.055) 0 1px,
+    rgba(255, 106, 0, 0.1) 0 1px,
     transparent 1px 26px
   );
   mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
@@ -291,14 +291,14 @@ main {
   height: 7px;
   border-radius: 50%;
   background: var(--orange);
-  box-shadow: 0 0 0 0 rgba(255, 92, 0, 0.55);
+  box-shadow: 0 0 0 0 rgba(255, 106, 0, 0.7);
   animation: pulse 2.4s ease-out infinite;
 }
 
 @keyframes pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(255, 92, 0, 0.5); }
-  70%  { box-shadow: 0 0 0 8px rgba(255, 92, 0, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(255, 92, 0, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(255, 106, 0, 0.68); }
+  70%  { box-shadow: 0 0 0 8px rgba(255, 106, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 106, 0, 0); }
 }
 
 .hero-title {
@@ -316,7 +316,7 @@ main {
 .hero-title-line { display: block; }
 
 .hero-title-accent {
-  background: linear-gradient(100deg, var(--orange-hot), var(--orange) 45%, var(--orange-deep));
+  background: linear-gradient(98deg, #ffd2a6 0%, var(--orange-bright) 40%, var(--orange) 70%, var(--orange-deep) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -419,11 +419,11 @@ main {
 .btn-primary {
   color: #150b04;
   background: linear-gradient(135deg, var(--orange-bright), var(--orange));
-  box-shadow: 0 8px 26px rgba(255, 92, 0, 0.22);
+  box-shadow: 0 8px 26px rgba(255, 106, 0, 0.42);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, var(--orange-hot), var(--orange-bright));
+  background: linear-gradient(135deg, #ffb066, var(--orange-bright));
   transform: translateY(-1px);
 }
 
@@ -461,7 +461,7 @@ main {
 
 .card:hover {
   transform: translateY(-4px);
-  border-color: #4d2f1c;
+  border-color: #663a1c;
   box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
 }
 
@@ -473,8 +473,8 @@ main {
   height: 50px;
   border-radius: 8px;
   color: var(--orange);
-  background: rgba(255, 92, 0, 0.08);
-  border: 1px solid #3a2213;
+  background: rgba(255, 106, 0, 0.16);
+  border: 1px solid #4d2a12;
   margin-bottom: 0.95rem;
 }
 
@@ -646,8 +646,8 @@ main {
   flex: 0 0 52px;
   border-radius: 8px;
   color: var(--orange);
-  background: rgba(255, 92, 0, 0.07);
-  border: 1px solid #3a2213;
+  background: rgba(255, 106, 0, 0.15);
+  border: 1px solid #4d2a12;
 }
 
 .work-info {
@@ -687,9 +687,9 @@ main {
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--orange-soft);
-  background: rgba(255, 92, 0, 0.07);
-  border: 1px solid #3a2213;
+  color: var(--orange-hot);
+  background: rgba(255, 106, 0, 0.14);
+  border: 1px solid #4d2a12;
   border-radius: 4px;
   padding: 0.2rem 0.5rem;
 }
@@ -706,7 +706,7 @@ main {
   text-transform: uppercase;
   text-decoration: none;
   color: var(--orange);
-  border: 1px solid #3a2213;
+  border: 1px solid #4d2a12;
   border-radius: 6px;
   padding: 0.7rem 1rem;
   min-height: 44px;
@@ -772,8 +772,8 @@ main {
   flex: 0 0 44px;
   border-radius: 8px;
   color: var(--orange);
-  background: rgba(255, 92, 0, 0.07);
-  border: 1px solid #3a2213;
+  background: rgba(255, 106, 0, 0.15);
+  border: 1px solid #4d2a12;
 }
 
 .detail-body {

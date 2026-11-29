@@ -1,0 +1,2 @@
+# Keep LF everywhere so local, GitHub and the static host agree
+* text=auto eol=lf
