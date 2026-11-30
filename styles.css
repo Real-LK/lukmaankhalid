@@ -848,6 +848,98 @@ main {
 }
 
 /* ============================================================
+   MESSAGE PAGE
+   ============================================================ */
+.message-wrapper {
+  width: min(100% - 2rem, 560px);
+  margin: 0 auto;
+  padding: clamp(1.75rem, 5vh, 3rem) 0 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.message-header .section-lead { margin: 1.1rem auto 1.7rem; }
+
+.contact-form {
+  width: 100%;
+  text-align: left;
+  background: linear-gradient(160deg, var(--panel-2), var(--black-soft));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(1.4rem, 3vw, 2.1rem);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.form-group input,
+.form-group textarea {
+  font-family: var(--font-body);
+  /* 16px minimum prevents iOS from zooming on focus */
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--black-soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--text-mute); }
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 2px rgba(255, 106, 0, 0.2);
+}
+
+.form-group input.invalid,
+.form-group textarea.invalid {
+  border-color: #a0472f;
+  box-shadow: 0 0 0 2px rgba(160, 71, 47, 0.22);
+}
+
+.form-error {
+  font-size: 0.86rem;
+  color: #e08e6a;
+  margin-bottom: 0.9rem;
+}
+
+.form-success {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--ok);
+  background: rgba(40, 80, 58, 0.18);
+  border: 1px solid rgba(127, 196, 158, 0.3);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+}
+
+.message-back { margin-top: 1.6rem; }
+
+/* ============================================================
    FOOTER
    ============================================================ */
 .footer {
@@ -1008,6 +1100,10 @@ main {
 
   .contact-panel { padding: 1.3rem 1.15rem 1.5rem; }
   .panel-title { font-size: 1rem; }
+
+  .message-wrapper { padding: 1.75rem 0 2.3rem; }
+  .contact-form { padding: 1.3rem 1.15rem 1.5rem; }
+  .message-back { width: 100%; max-width: 320px; }
 
   .footer { font-size: 0.7rem; letter-spacing: 0.03em; padding: 1rem 0.85rem; }
 

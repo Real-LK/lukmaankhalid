@@ -14,6 +14,7 @@ const pages = {
   home: document.getElementById('page-home'),
   work: document.getElementById('page-work'),
   contact: document.getElementById('page-contact'),
+  message: document.getElementById('page-message'),
 };
 
 const navLinks = document.querySelectorAll('.nav-link[data-nav]');
@@ -173,4 +174,76 @@ document.querySelectorAll('.copy-btn[data-copy]').forEach((button) => {
       if (label) label.textContent = original;
     }, 1600);
   });
+});
+
+/* ============================================================
+   MESSAGE FORM — validation + SilentForms backend
+   The access key lives in the hidden "accessKey" input in index.html.
+   (Client-side by design; SilentForms keys are public-by-design.)
+   ============================================================ */
+const form = document.getElementById('contactForm');
+const formError = document.getElementById('formError');
+const formSuccess = document.getElementById('formSuccess');
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function markValidity(input, valid) {
+  input.classList.toggle('invalid', !valid);
+  return valid;
+}
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  formError.hidden = true;
+  formSuccess.hidden = true;
+
+  const email = form.elements.namedItem('email');
+  const message = form.elements.namedItem('message');
+
+  const checks = [
+    markValidity(email, EMAIL_RE.test(email.value.trim())),
+    markValidity(message, message.value.trim().length >= 10),
+  ];
+
+  if (checks.includes(false)) {
+    formError.textContent = 'Add your email and a message of at least 10 characters.';
+    formError.hidden = false;
+    return;
+  }
+
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const originalBtnHTML = submitBtn.innerHTML;
+  const accessKey = (form.elements.namedItem('accessKey').value || '').trim();
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending...';
+
+  try {
+    const data = Object.fromEntries(new FormData(form)); // includes accessKey + sf_extra honeypot
+    data.accessKey = accessKey;
+    const response = await fetch('https://silentforms.com/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const result = await response.json().catch(() => null);
+
+    if (response.ok && result && result.status === 'success') {
+      form.reset();
+      form.querySelectorAll('.invalid').forEach((el) => el.classList.remove('invalid'));
+      formSuccess.hidden = false;
+    } else {
+      formError.textContent = (result && result.message) || 'Message could not be sent. Please try again later.';
+      formError.hidden = false;
+    }
+  } catch (error) {
+    formError.textContent = 'Network error — check your connection and try again.';
+    formError.hidden = false;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalBtnHTML;
+  }
+});
+
+form.querySelectorAll('input, textarea').forEach((input) => {
+  input.addEventListener('input', () => input.classList.remove('invalid'));
 });

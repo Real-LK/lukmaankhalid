@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
 
@@ -259,11 +259,62 @@
             <li><span class="panel-dot" aria-hidden="true"></span>Video edits, shorts and thumbnails</li>
             <li><span class="panel-dot" aria-hidden="true"></span>Collabs and channel projects</li>
           </ul>
-          <a class="btn btn-primary btn-full" href="mailto:hello@lukmaankhalid.com?subject=Let%27s%20work%20together">
+          <a class="btn btn-primary btn-full" href="#message" data-nav="message">
             Start a conversation
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== MESSAGE PAGE ===== -->
+    <section class="page page-message" id="page-message" aria-labelledby="message-heading" hidden>
+      <div class="message-wrapper">
+        <div class="message-header">
+          <h1 class="section-heading" id="message-heading">Start a conversation</h1>
+          <div class="heading-underline" aria-hidden="true">
+            <span class="underline-bar"></span>
+            <span class="underline-diamond"></span>
+            <span class="underline-bar"></span>
+          </div>
+          <p class="section-lead">Leave your email and a message — it lands straight in my inbox and I reply from there.</p>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <!-- SilentForms access key (client-side by design) -->
+          <input type="hidden" name="accessKey" value="fb898d2688e2199d1348e9a308568f215cd9fa7c477587c696b092a909ac9ed6" />
+          <input type="hidden" name="subject" value="New message from lukmaankhalid.com" />
+          <!-- Honeypot: off-screen, so people never see it; bots fill it in -->
+          <div style="position: absolute; left: -9999px;" aria-hidden="true">
+            <input type="text" name="sf_extra" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="msgEmail">Your email</label>
+            <input type="email" id="msgEmail" name="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="msgMessage">Message</label>
+            <textarea id="msgMessage" name="message" rows="6" placeholder="What can I help with?" required></textarea>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Send message
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+          </button>
+
+          <div class="form-success" id="formSuccess" role="status" hidden>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>
+            Message sent — I'll get back to you soon.
+          </div>
+        </form>
+
+        <a class="btn btn-ghost message-back" href="#contact" data-nav="contact">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          Back to contact
+        </a>
       </div>
     </section>
 
@@ -274,6 +325,6 @@
     <p>© <span id="footerYear"></span> Lukmaan Khalid. All rights reserved.</p>
   </footer>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
