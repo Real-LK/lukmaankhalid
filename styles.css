@@ -10,11 +10,11 @@
   --panel-2: #16110e;
   --line: #2a1e17;
   --line-soft: #1b1411;
-  --orange: #d8863b;        /* deep McLaren papaya */
-  --orange-bright: #e09a55;
-  --orange-hot: #e9b07a;
-  --orange-soft: #e6bd96;
-  --orange-deep: #b96a24;
+  --orange: #be5103;        /* deep McLaren papaya */
+  --orange-bright: #cd5f0b;
+  --orange-hot: #dc7529;
+  --orange-soft: #dfa271;
+  --orange-deep: #9c4002;
   --text: #eeeade;
   --text-dim: #9a8b81;
   --text-mute: #6d6059;
@@ -44,8 +44,8 @@ body {
   flex-direction: column;
   /* faint papaya glow bleeding from the top */
   background-image:
-    radial-gradient(120% 60% at 50% -20%, rgba(216, 134, 59, 0.26), transparent 62%),
-    radial-gradient(90% 50% at 100% 0%, rgba(185, 106, 36, 0.2), transparent 65%);
+    radial-gradient(120% 60% at 50% -20%, rgba(190, 81, 3, 0.26), transparent 62%),
+    radial-gradient(90% 50% at 100% 0%, rgba(156, 64, 2, 0.2), transparent 65%);
   background-repeat: no-repeat;
 }
 
@@ -73,7 +73,7 @@ button, input, textarea, select, optgroup { font-family: var(--font-body); }
 
 .navbar.scrolled {
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
-  border-bottom-color: #55300f;
+  border-bottom-color: #4a2506;
 }
 
 .nav-logo {
@@ -250,7 +250,7 @@ main {
   pointer-events: none;
   background-image: repeating-linear-gradient(
     115deg,
-    rgba(216, 134, 59, 0.1) 0 1px,
+    rgba(190, 81, 3, 0.1) 0 1px,
     transparent 1px 26px
   );
   mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
@@ -291,14 +291,14 @@ main {
   height: 7px;
   border-radius: 50%;
   background: var(--orange);
-  box-shadow: 0 0 0 0 rgba(216, 134, 59, 0.7);
+  box-shadow: 0 0 0 0 rgba(190, 81, 3, 0.7);
   animation: pulse 2.4s ease-out infinite;
 }
 
 @keyframes pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(216, 134, 59, 0.68); }
-  70%  { box-shadow: 0 0 0 8px rgba(216, 134, 59, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(216, 134, 59, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(190, 81, 3, 0.68); }
+  70%  { box-shadow: 0 0 0 8px rgba(190, 81, 3, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(190, 81, 3, 0); }
 }
 
 .hero-title {
@@ -420,7 +420,7 @@ main {
 .btn-primary {
   color: #140d06;
   background: linear-gradient(135deg, var(--orange), var(--orange-bright));
-  box-shadow: 0 8px 26px rgba(216, 134, 59, 0.42);
+  box-shadow: 0 8px 26px rgba(190, 81, 3, 0.42);
 }
 
 .btn-primary:hover {
@@ -462,7 +462,7 @@ main {
 
 .card:hover {
   transform: translateY(-4px);
-  border-color: #663a1c;
+  border-color: #6a3407;
   box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
 }
 
@@ -474,8 +474,8 @@ main {
   height: 50px;
   border-radius: 8px;
   color: var(--orange);
-  background: rgba(216, 134, 59, 0.16);
-  border: 1px solid #4d2a12;
+  background: rgba(190, 81, 3, 0.16);
+  border: 1px solid #4a2506;
   margin-bottom: 0.95rem;
 }
 
@@ -618,8 +618,8 @@ main {
   flex: 0 0 52px;
   border-radius: 8px;
   color: var(--orange);
-  background: rgba(216, 134, 59, 0.15);
-  border: 1px solid #4d2a12;
+  background: rgba(190, 81, 3, 0.15);
+  border: 1px solid #4a2506;
 }
 
 .work-info {
@@ -660,8 +660,8 @@ main {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--orange-hot);
-  background: rgba(216, 134, 59, 0.14);
-  border: 1px solid #4d2a12;
+  background: rgba(190, 81, 3, 0.14);
+  border: 1px solid #4a2506;
   border-radius: 4px;
   padding: 0.2rem 0.5rem;
 }
@@ -678,7 +678,7 @@ main {
   text-transform: uppercase;
   text-decoration: none;
   color: var(--orange);
-  border: 1px solid #4d2a12;
+  border: 1px solid #4a2506;
   border-radius: 6px;
   padding: 0.62rem 0.9rem;
   min-height: 44px;
@@ -744,8 +744,8 @@ main {
   flex: 0 0 44px;
   border-radius: 8px;
   color: var(--orange);
-  background: rgba(216, 134, 59, 0.15);
-  border: 1px solid #4d2a12;
+  background: rgba(190, 81, 3, 0.15);
+  border: 1px solid #4a2506;
 }
 
 .detail-body {
@@ -910,7 +910,7 @@ main {
 .form-group input:focus,
 .form-group textarea:focus {
   border-color: var(--orange);
-  box-shadow: 0 0 0 2px rgba(216, 134, 59, 0.2);
+  box-shadow: 0 0 0 2px rgba(190, 81, 3, 0.2);
 }
 
 .form-group input.invalid,
