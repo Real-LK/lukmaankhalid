@@ -939,6 +939,12 @@ main {
 
 .message-back { margin-top: 1.6rem; }
 
+.contact-back {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: 0.4rem;
+}
+
 /* ============================================================
    FOOTER
    ============================================================ */
@@ -1104,6 +1110,7 @@ main {
   .message-wrapper { padding: 1.75rem 0 2.3rem; }
   .contact-form { padding: 1.3rem 1.15rem 1.5rem; }
   .message-back { width: 100%; max-width: 320px; }
+  .contact-back { width: 100%; max-width: 320px; margin-top: 0; }
 
   .footer { font-size: 0.7rem; letter-spacing: 0.03em; padding: 1rem 0.85rem; }
 
